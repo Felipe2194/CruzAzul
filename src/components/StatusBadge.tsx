@@ -14,12 +14,8 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap ${meta.badgeClass}`}
+      className={`inline-flex shrink-0 items-center rounded border px-2 py-0.5 text-xs font-bold whitespace-nowrap ${meta.badgeClass}`}
     >
-      <span
-        className={`h-1.5 w-1.5 shrink-0 rounded-full ${meta.dotClass}`}
-        aria-hidden="true"
-      />
       {customLabel ?? meta.label}
     </span>
   );

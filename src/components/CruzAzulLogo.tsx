@@ -2,62 +2,74 @@ import React from 'react';
 
 interface CruzAzulLogoProps {
   inverted?: boolean;
-  compact?: boolean;
+  size?: 'sm' | 'md';
 }
 
+/**
+ * Recreación vectorial del emblema visible en la fachada del Sanatorio Cruz Azul
+ * (aro circular abierto + cruz institucional + monograma serif CA).
+ */
 export const CruzAzulLogo: React.FC<CruzAzulLogoProps> = ({
   inverted = false,
-  compact = false,
+  size = 'md',
 }) => {
+  const boxSize = size === 'sm' ? 'h-11 w-11' : 'h-12 w-12';
+
   return (
     <div className="inline-flex items-center gap-3 select-none">
       <div
-        className={`${compact ? 'icon-box-sm' : 'icon-box'} ${
+        className={`${boxSize} flex shrink-0 items-center justify-center rounded-lg ${
           inverted
-            ? 'border border-white/20 bg-white/12'
-            : 'bg-cruz-900 shadow-sm'
+            ? 'border border-white/30 bg-white/10'
+            : 'bg-cruz-900'
         }`}
         aria-hidden="true"
       >
         <svg
-          viewBox="0 0 28 28"
-          className={compact ? 'h-5 w-5' : 'h-6 w-6'}
+          viewBox="0 0 40 40"
+          className="h-9 w-9"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          <rect
-            x="11"
-            y="4"
-            width="6"
-            height="20"
-            rx="1.8"
-            fill={inverted ? '#DCE9FA' : '#FFFFFF'}
+          <path
+            d="M28.5 10.6A12.8 12.8 0 1 0 28.5 29.4"
+            stroke={inverted ? '#C7DFFA' : '#94BFF2'}
+            strokeWidth="2.4"
+            strokeLinecap="round"
           />
-          <rect
-            x="4"
-            y="11"
-            width="20"
-            height="6"
-            rx="1.8"
-            fill={inverted ? '#FFFFFF' : '#7CB3F5'}
+          <path
+            d="M17.2 9.5h6.6v6.7h6.7v7.6h-6.7v6.7h-6.6v-6.7h-6.7v-7.6h6.7z"
+            fill="#FFFFFF"
           />
-          <circle cx="14" cy="14" r="2.2" fill={inverted ? '#0B2A55' : '#1351A3'} />
+          <text
+            x="20.5"
+            y="24"
+            textAnchor="middle"
+            fontFamily="Georgia, 'Times New Roman', serif"
+            fontSize="11.2"
+            fontWeight="700"
+            letterSpacing="-0.7"
+            fill="#0B2A55"
+          >
+            CA
+          </text>
         </svg>
       </div>
+
       <div className="leading-tight">
         <span
           className={`block font-display font-bold tracking-tight ${
-            compact ? 'text-[15px]' : 'text-base sm:text-[17px]'
+            size === 'sm' ? 'text-lg' : 'text-xl'
           } ${inverted ? 'text-white' : 'text-cruz-950'}`}
         >
-          Sanatorio Cruz Azul
+          Cruz Azul
         </span>
         <span
-          className={`block text-[11px] font-medium uppercase tracking-wider ${
-            inverted ? 'text-cruz-100/85' : 'text-slate-500'
+          className={`block text-xs font-semibold ${
+            inverted ? 'text-cruz-100' : 'text-cruz-800'
           }`}
         >
-          Villa María · Córdoba
+          Sanatorio · Villa María
         </span>
       </div>
     </div>

@@ -28,7 +28,7 @@ Editá [`src/data/sanatorio.ts`](./src/data/sanatorio.ts):
 2. **Validar teléfonos fijos:** editá `etiqueta`, `valor` y `estado` en `contactos` y `telefonosDirectorio`.
 3. **Unificar dirección:** confirmá si la altura oficial es `San Juan 1255` o `1259` en `ubicacion`.
 4. **Sumar o quitar especialidades / obras sociales:** editá los arreglos `especialidades` y `obrasSociales`.
-5. **Reemplazar foto ilustrativa:** sustituí `public/hero-sanatorio.jpg` por una foto real de la fachada o recepción.
+5. **Reemplazar fotos de fachada:** sustituí `public/fachada-1.jpg` y `public/fachada-2.jpg` si el sanatorio provee versiones en mayor resolución.
 
 Mientras `metaDemo.esPrototipo` sea `true`, la banda superior y la ficha de validación muestran qué datos requieren confirmación antes de publicar la versión definitiva.
 

@@ -1,6 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0B2A55"/>
-  <rect x="12.5" y="5.5" width="7" height="21" rx="2" fill="#FFFFFF"/>
-  <rect x="5.5" y="12.5" width="21" height="7" rx="2" fill="#7CB3F5"/>
-  <circle cx="16" cy="16" r="2.4" fill="#1351A3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="10" fill="#0A264C"/>
+  <path
+    d="M28.5 11.2A12.5 12.5 0 1 0 28.5 28.8"
+    fill="none"
+    stroke="#9CC3F5"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M17.2 9.5h6.6v6.7h6.7v7.6h-6.7v6.7h-6.6v-6.7h-6.7v-7.6h6.7z"
+    fill="#FFFFFF"
+  />
+  <text
+    x="20.5"
+    y="23.8"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="11.5"
+    font-weight="700"
+    letter-spacing="-0.8"
+    fill="#0A264C"
+  >CA</text>
 </svg>
