@@ -12,18 +12,16 @@ export const CruzAzulLogo: React.FC<CruzAzulLogoProps> = ({
   return (
     <div className="inline-flex items-center gap-3 select-none">
       <div
-        className={`flex items-center justify-center rounded-xl shrink-0 transition-transform ${
-          compact ? 'w-9 h-9' : 'w-10 h-10'
-        } ${
+        className={`${compact ? 'icon-box-sm' : 'icon-box'} ${
           inverted
-            ? 'bg-white/12 ring-1 ring-white/20'
-            : 'bg-cruz-900 shadow-sm shadow-cruz-900/20'
+            ? 'border border-white/20 bg-white/12'
+            : 'bg-cruz-900 shadow-sm'
         }`}
         aria-hidden="true"
       >
         <svg
           viewBox="0 0 28 28"
-          className={compact ? 'w-5 h-5' : 'w-6 h-6'}
+          className={compact ? 'h-5 w-5' : 'h-6 w-6'}
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
@@ -49,14 +47,14 @@ export const CruzAzulLogo: React.FC<CruzAzulLogoProps> = ({
       <div className="leading-tight">
         <span
           className={`block font-display font-bold tracking-tight ${
-            compact ? 'text-[15px]' : 'text-[16px] sm:text-[17px]'
+            compact ? 'text-[15px]' : 'text-base sm:text-[17px]'
           } ${inverted ? 'text-white' : 'text-cruz-950'}`}
         >
           Sanatorio Cruz Azul
         </span>
         <span
-          className={`block text-[11px] font-medium tracking-wide uppercase ${
-            inverted ? 'text-cruz-100/80' : 'text-slate-500'
+          className={`block text-[11px] font-medium uppercase tracking-wider ${
+            inverted ? 'text-cruz-100/85' : 'text-slate-500'
           }`}
         >
           Villa María · Córdoba

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  /* Tipografía base actual (ver asesoramiento para alternativas) */
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
 
@@ -17,33 +18,173 @@
   --color-urgencia-700: #a62b28;
   --color-urgencia-600: #c83e3b;
   --color-urgencia-50: #fdf2f2;
+  --color-urgencia-200: #f5c2c0;
 
   /* Acento semántico reservado a WhatsApp */
   --color-wa-700: #156643;
   --color-wa-600: #1d8356;
   --color-wa-50: #eef8f3;
+  --color-wa-200: #b9e1ce;
+
+  /* Escala unificada de radios */
+  --radius-control-sm: 0.5rem;   /* 8px  — botones compactos, chips internos */
+  --radius-control: 0.75rem;     /* 12px — botones estándar, inputs, icon-box */
+  --radius-card: 1rem;           /* 16px — tarjetas, modales, callouts */
+  --radius-panel: 1.5rem;        /* 24px — panel destacado único (Contacto) */
+
+  /* Sombras controladas (máximo 3 niveles) */
+  --shadow-card: 0 1px 2px rgb(11 42 85 / 0.04), 0 6px 18px -12px rgb(11 42 85 / 0.12);
+  --shadow-card-hover: 0 4px 12px rgb(11 42 85 / 0.07), 0 14px 28px -16px rgb(11 42 85 / 0.16);
+  --shadow-float: 0 10px 30px -10px rgb(11 42 85 / 0.18), 0 2px 6px rgb(11 42 85 / 0.06);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-padding-top: 5.5rem;
+    color: var(--color-slate-900);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+
+  /* Foco visible consistente en toda la app (accesibilidad y significantes claros) */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-cruz-600);
+    outline-offset: 2px;
+  }
 }
 
-/* Sombra institucional suave y limpia */
-.card-institucional {
-  background-color: #ffffff;
-  border: 1px solid rgb(226 232 240 / 0.95);
-  box-shadow: 0 1px 2px rgb(11 42 85 / 0.04), 0 8px 24px -16px rgb(11 42 85 / 0.12);
+@layer components {
+  /* ---- Layout ---- */
+  .section-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-y {
+    @apply py-14 sm:py-20;
+  }
+
+  /* ---- Superficies (distinción visual clara entre interactivo vs informativo) ---- */
+  .surface-interactive {
+    background-color: #ffffff;
+    border: 1px solid rgb(203 213 225 / 0.85);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .surface-interactive:hover {
+    border-color: rgb(19 81 163 / 0.42);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .surface-interactive:active {
+    transform: translateY(1px);
+  }
+
+  .surface-static {
+    background-color: rgb(248 250 252);
+    border: 1px solid rgb(226 232 240);
+    border-radius: var(--radius-card);
+  }
+
+  .surface-static-white {
+    background-color: #ffffff;
+    border: 1px solid rgb(226 232 240);
+    border-radius: var(--radius-card);
+  }
+
+  .callout-warning {
+    @apply flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/80 p-4 text-xs leading-relaxed text-amber-950;
+  }
+
+  /* ---- Contenedores de icono (3 tamaños fijos) ---- */
+  .icon-box-sm {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg;
+  }
+
+  .icon-box {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl;
+  }
+
+  .icon-box-lg {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl;
+  }
+
+  /* ---- Botones (3 alturas fijas: sm=40px, md=44px, lg=48px) ---- */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-colors cursor-pointer select-none whitespace-nowrap;
+    border-radius: var(--radius-control);
+  }
+
+  .btn-sm {
+    @apply min-h-[40px] px-3.5 text-xs;
+    border-radius: var(--radius-control-sm);
+  }
+
+  .btn-md {
+    @apply min-h-[44px] px-4 text-sm;
+  }
+
+  .btn-lg {
+    @apply min-h-[48px] px-6 text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-cruz-900 text-white hover:bg-cruz-800;
+  }
+
+  .btn-secondary {
+    @apply border border-slate-300 bg-white text-cruz-950 hover:border-cruz-700/45 hover:bg-cruz-50;
+  }
+
+  .btn-whatsapp {
+    @apply bg-wa-600 text-white hover:bg-wa-700;
+  }
+
+  .btn-urgency {
+    @apply bg-urgencia-600 text-white hover:bg-urgencia-700;
+  }
+
+  .btn-urgency-outline {
+    @apply border border-urgencia-200 bg-urgencia-50 text-urgencia-700 hover:border-urgencia-600 hover:bg-urgencia-600 hover:text-white;
+  }
+
+  .btn-ghost-dark {
+    @apply border border-white/25 bg-white/10 text-white hover:bg-white/20;
+  }
+
+  /* ---- Campos de búsqueda / input ---- */
+  .input-field {
+    @apply min-h-[44px] w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-500 transition;
+  }
+
+  .input-field:hover {
+    @apply border-slate-400;
+  }
+
+  .input-field:focus {
+    @apply border-cruz-700 ring-2 ring-cruz-700/15 outline-none;
+  }
 }
 
-.card-institucional:hover {
-  border-color: rgb(19 81 163 / 0.28);
-  box-shadow: 0 4px 12px rgb(11 42 85 / 0.06), 0 16px 32px -18px rgb(11 42 85 / 0.16);
+/* Mantiene compatibilidad suave en el scrollbar de filtros horizontales */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

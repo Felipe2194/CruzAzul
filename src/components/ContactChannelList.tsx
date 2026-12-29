@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import {
+  AlertCircle,
   Check,
   Copy,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
-  AlertCircle,
 } from 'lucide-react';
 import {
   buildTelUrl,
@@ -51,26 +51,26 @@ export const ContactChannelList: React.FC<ContactChannelListProps> = ({
           return (
             <div
               key={canal.id}
-              className="rounded-xl border border-wa-600/25 bg-wa-50/70 p-4"
+              className="rounded-2xl border border-wa-200 bg-wa-50/75 p-4"
             >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-wa-600 text-white">
-                    <MessageCircle className="h-4.5 w-4.5" />
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="icon-box-sm bg-wa-600 text-white">
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">{canal.titulo}</p>
                     <p className="text-xs text-slate-600">
-                      {canal.etiqueta ?? 'Número oficial a confirmar con administración'}
+                      {canal.etiqueta ?? 'Línea oficial pendiente de confirmación'}
                     </p>
                   </div>
                 </div>
-                <StatusBadge
-                  estado={canal.estado}
-                  customLabel={
-                    canal.estado === 'pendiente_admin' ? 'A confirmar' : undefined
-                  }
-                />
+                {canal.estado !== 'confirmado' && (
+                  <StatusBadge
+                    estado={canal.estado}
+                    customLabel={canal.estado === 'pendiente_admin' ? 'Pendiente' : 'A confirmar'}
+                  />
+                )}
               </div>
 
               {waUrl ? (
@@ -78,21 +78,21 @@ export const ContactChannelList: React.FC<ContactChannelListProps> = ({
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-wa-600 px-4 text-sm font-semibold text-white transition hover:bg-wa-700"
+                  className="btn-base btn-md btn-whatsapp mt-3 w-full"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Escribir por WhatsApp
                 </a>
               ) : (
-                <div className="mt-3 space-y-2">
-                  <div className="flex items-start gap-2 rounded-lg border border-dashed border-wa-600/35 bg-white/80 p-3 text-xs text-slate-600">
-                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-wa-700" />
+                <div className="mt-3 space-y-2.5">
+                  <div className="flex items-start gap-2.5 rounded-xl border border-dashed border-wa-600/35 bg-white p-3 text-xs leading-relaxed text-slate-600">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-wa-700" aria-hidden="true" />
                     <div>
-                      <p className="font-medium text-slate-800">
-                        Canal listo para WhatsApp o bot de turnos
+                      <p className="font-semibold text-slate-900">
+                        Listo para WhatsApp o bot de turnos
                       </p>
                       <p className="mt-0.5">
-                        Mensaje preconfigurado:{' '}
+                        Mensaje prearmado:{' '}
                         <span className="italic text-slate-700">
                           “{mensajeWhatsApp ?? canal.mensajeBase}”
                         </span>
@@ -102,17 +102,17 @@ export const ContactChannelList: React.FC<ContactChannelListProps> = ({
                   <button
                     type="button"
                     onClick={() => copiar(canal.id, mensajeWhatsApp ?? canal.mensajeBase ?? '')}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 cursor-pointer"
+                    className="btn-base btn-sm btn-secondary"
                   >
                     {copiadoId === canal.id ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                         Mensaje copiado
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5" />
-                        Copiar mensaje prearmado
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        Copiar mensaje
                       </>
                     )}
                   </button>
@@ -125,52 +125,48 @@ export const ContactChannelList: React.FC<ContactChannelListProps> = ({
         if (canal.tipo === 'telefono') {
           const telUrl = buildTelUrl(canal.valor);
           return (
-            <div
-              key={canal.id}
-              className="rounded-xl border border-slate-200 bg-white p-4"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cruz-50 text-cruz-700">
-                    <Phone className="h-4 w-4" />
+            <div key={canal.id} className="surface-static-white p-4">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="icon-box-sm bg-cruz-50 text-cruz-700">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">{canal.titulo}</p>
-                    <p className="text-sm font-medium text-cruz-900 tabular-nums">
+                    <p className="text-sm font-bold text-cruz-950 tabular-nums">
                       {canal.etiqueta}
                     </p>
                   </div>
                 </div>
-                <StatusBadge estado={canal.estado} />
+                {canal.estado !== 'confirmado' && <StatusBadge estado={canal.estado} />}
               </div>
 
               {canal.notaValidacion && (
-                <p className="mt-2 text-xs text-slate-500">{canal.notaValidacion}</p>
+                <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                  {canal.notaValidacion}
+                </p>
               )}
 
               {telUrl && (
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <a
-                    href={telUrl}
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-cruz-900 px-4 text-sm font-semibold text-white transition hover:bg-cruz-800"
-                  >
-                    <Phone className="h-4 w-4" />
-                    Llamar ahora
+                  <a href={telUrl} className="btn-base btn-md btn-primary flex-1">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    Llamar
                   </a>
                   <button
                     type="button"
                     onClick={() => copiar(canal.id, canal.etiqueta ?? '')}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 cursor-pointer"
-                    title="Copiar número"
+                    className="btn-base btn-md btn-secondary"
+                    aria-label={`Copiar ${canal.etiqueta ?? 'teléfono'}`}
                   >
                     {copiadoId === canal.id ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                         Copiado
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5" />
+                        <Copy className="h-4 w-4" aria-hidden="true" />
                         Copiar
                       </>
                     )}
@@ -185,45 +181,44 @@ export const ContactChannelList: React.FC<ContactChannelListProps> = ({
           return (
             <div
               key={canal.id}
-              className="rounded-xl border border-cruz-100 bg-cruz-50/60 p-4"
+              className="rounded-2xl border border-cruz-100 bg-cruz-50/70 p-4"
             >
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cruz-900 text-white">
-                    <MapPin className="h-4 w-4" />
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="icon-box-sm bg-cruz-900 text-white">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">{canal.titulo}</p>
                     <p className="text-xs text-slate-600">{canal.etiqueta}</p>
                   </div>
                 </div>
-                <StatusBadge estado={canal.estado} />
               </div>
               {canal.horario && (
-                <p className="mt-2 text-xs font-medium text-cruz-900">{canal.horario}</p>
+                <p className="mt-2.5 text-xs font-semibold text-cruz-900">{canal.horario}</p>
               )}
               <a
                 href={sanatorioData.ubicacion.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-cruz-700/25 bg-white px-3.5 text-xs font-semibold text-cruz-900 transition hover:bg-cruz-50"
+                className="btn-base btn-sm btn-secondary mt-3"
               >
-                <MapPin className="h-3.5 w-3.5 text-cruz-700" />
-                Abrir ubicación en Google Maps
+                <MapPin className="h-3.5 w-3.5 text-cruz-700" aria-hidden="true" />
+                Ver en Google Maps
               </a>
             </div>
           );
         }
 
         return (
-          <div key={canal.id} className="rounded-xl border border-slate-200 bg-white p-4">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
-                <Mail className="h-4 w-4" />
+          <div key={canal.id} className="surface-static-white p-4">
+            <div className="flex items-center gap-3">
+              <div className="icon-box-sm bg-slate-100 text-slate-600">
+                <Mail className="h-4 w-4" aria-hidden="true" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-900">{canal.titulo}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600">
                   {canal.etiqueta ?? 'Pendiente de confirmación con administración'}
                 </p>
               </div>

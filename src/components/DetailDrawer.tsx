@@ -60,10 +60,10 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({ selected, onClose })
     mensajeWhatsApp = selected.data.mensajeWhatsApp;
     notaValidacion = selected.data.notaValidacion;
   } else {
-    eyebrow = 'Canales de contacto';
-    title = 'Pedir turno / Consultas';
+    eyebrow = 'Turnos y contacto';
+    title = 'Pedir turno o hacer una consulta';
     description =
-      'Elegí el canal directo para solicitar un turno o realizar consultas generales. Los números marcados como "A confirmar" se validarán con la administración antes de publicar la versión definitiva.';
+      'Elegí el canal directo disponible. Las líneas señaladas como "A confirmar" se validarán con la administración antes de publicar la versión definitiva.';
     schedule = 'Guardia 24 hs · Consultorios con turno previo';
     estado = 'a_verificar';
     contactosIds = [
@@ -75,7 +75,7 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({ selected, onClose })
     ];
     mensajeWhatsApp = 'Hola, quiero solicitar un turno en Sanatorio Cruz Azul (Villa María).';
     notaValidacion =
-      'Al reemplazar el número en src/data/sanatorio.ts, todos los botones de WhatsApp del sitio se activan automáticamente.';
+      'Al cargar el número oficial en src/data/sanatorio.ts, todos los botones de WhatsApp del sitio se activan automáticamente.';
   }
 
   return (
@@ -86,23 +86,23 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({ selected, onClose })
       aria-labelledby="detail-drawer-title"
     >
       <div
-        className="fixed inset-0 bg-cruz-950/55 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-cruz-950/55 backdrop-blur-[2px]"
         onClick={onClose}
       />
 
-      <div className="relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:max-w-lg sm:rounded-2xl">
+      <div className="relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:max-w-lg sm:rounded-2xl">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
-          <div>
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4 sm:px-6">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-cruz-700">
+              <span className="text-xs font-bold uppercase tracking-wider text-cruz-700">
                 {eyebrow}
               </span>
-              <StatusBadge estado={estado} />
+              {estado !== 'confirmado' && <StatusBadge estado={estado} />}
             </div>
             <h3
               id="detail-drawer-title"
-              className="mt-1 text-xl font-bold text-cruz-950"
+              className="mt-1 text-xl font-bold leading-snug text-cruz-950"
             >
               {title}
             </h3>
@@ -110,24 +110,24 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({ selected, onClose })
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+            className="icon-box-sm text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
             aria-label="Cerrar detalle"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="overflow-y-auto px-5 py-5 sm:px-6 space-y-5">
+        <div className="space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
           <p className="text-sm leading-relaxed text-slate-600">{description}</p>
 
-          <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 border border-slate-100">
-            <Clock className="h-4 w-4 shrink-0 text-cruz-700" />
+          <div className="surface-static flex items-center gap-2.5 px-4 py-3 text-sm text-slate-700">
+            <Clock className="h-4 w-4 shrink-0 text-cruz-700" aria-hidden="true" />
             <span>{schedule}</span>
           </div>
 
           <div>
-            <h4 className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
               Canales de contacto directo
             </h4>
             <ContactChannelList
@@ -137,9 +137,9 @@ export const DetailDrawer: React.FC<DetailDrawerProps> = ({ selected, onClose })
           </div>
 
           {notaValidacion && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200/80 bg-amber-50/70 p-3.5 text-xs text-amber-900">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-              <p className="leading-relaxed">
+            <div className="callout-warning">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+              <p>
                 <span className="font-semibold">Nota del prototipo:</span> {notaValidacion}
               </p>
             </div>
