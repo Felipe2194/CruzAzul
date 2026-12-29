@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Paleta institucional sobria acorde a salud y "Cruz Azul" */
+  --color-cruz-950: #071d3a;
+  --color-cruz-900: #0b2a55;
+  --color-cruz-800: #0f3d7a;
+  --color-cruz-700: #1351a3;
+  --color-cruz-600: #1c66c7;
+  --color-cruz-100: #dce9fa;
+  --color-cruz-50: #eff5fc;
+
+  /* Acento semántico reservado a Guardia / Urgencias */
+  --color-urgencia-700: #a62b28;
+  --color-urgencia-600: #c83e3b;
+  --color-urgencia-50: #fdf2f2;
+
+  /* Acento semántico reservado a WhatsApp */
+  --color-wa-700: #156643;
+  --color-wa-600: #1d8356;
+  --color-wa-50: #eef8f3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Sombra institucional suave y limpia */
+.card-institucional {
+  background-color: #ffffff;
+  border: 1px solid rgb(226 232 240 / 0.95);
+  box-shadow: 0 1px 2px rgb(11 42 85 / 0.04), 0 8px 24px -16px rgb(11 42 85 / 0.12);
+}
+
+.card-institucional:hover {
+  border-color: rgb(19 81 163 / 0.28);
+  box-shadow: 0 4px 12px rgb(11 42 85 / 0.06), 0 16px 32px -18px rgb(11 42 85 / 0.16);
+}
